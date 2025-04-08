@@ -1,0 +1,544 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Force dark mode styles to apply immediately */
+  .dark body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Responsive utilities */
+.responsive-container {
+  @apply w-full px-4 md:px-6 lg:px-8 mx-auto;
+  max-width: 1400px;
+}
+
+.responsive-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+}
+
+.responsive-flex {
+  @apply flex flex-col sm:flex-row items-start sm:items-center gap-4;
+}
+
+/* Leaflet popup styling */
+.leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+}
+
+.leaflet-popup-content {
+  margin: 10px;
+}
+
+/* Make sure the map container takes full height */
+.leaflet-container {
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+}
+
+/* Fix z-index issues */
+.leaflet-pane {
+  z-index: 1;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10;
+}
+
+.leaflet-popup {
+  z-index: 20;
+}
+
+/* Additional Leaflet cleanup styles */
+.leaflet-container {
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+}
+
+/* Ensure proper stacking context */
+.leaflet-pane,
+.leaflet-control,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 1 !important;
+}
+
+/* Ensure popups appear above other elements */
+.leaflet-popup {
+  z-index: 2 !important;
+}
+
+/* Fix for map container */
+.map-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+/* Add fullscreen map styles */
+.leaflet-container.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999;
+}
+
+/* Ensure proper stacking context in fullscreen mode */
+.fullscreen .leaflet-pane,
+.fullscreen .leaflet-control,
+.fullscreen .leaflet-top,
+.fullscreen .leaflet-bottom {
+  z-index: 10000 !important;
+}
+
+/* Dark mode fixes for Leaflet */
+.dark .leaflet-container {
+  filter: brightness(0.8) contrast(1.2);
+}
+
+.dark .leaflet-popup-content-wrapper,
+.dark .leaflet-popup-tip {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+/* Fix for dark mode UI elements */
+.dark .bg-white {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+}
+
+.dark .leaflet-control-zoom a {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-color: hsl(var(--border));
+}
+
+.dark .leaflet-control-attribution {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Fix for fullscreen in dark mode */
+.dark .fullscreen {
+  background-color: hsl(var(--background));
+}
+
+/* Map legend dark mode fix */
+.dark .leaflet-container .map-legend {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border: 1px solid hsl(var(--border));
+}
+
+/* Responsive table styles */
+@media (max-width: 640px) {
+  .responsive-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .responsive-table-container table {
+    min-width: 640px;
+  }
+}
+
+/* Fix for fullscreen map filters */
+.fixed.inset-0.z-50 .bg-secondary {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+/* Add these styles at the end of the file */
+
+/* Fix for fullscreen map filters */
+.map-fullscreen-active .popover-content {
+  z-index: 9999 !important;
+}
+
+.fullscreen-map-container [data-radix-popper-content-wrapper] {
+  z-index: 9999 !important;
+}
+
+/* Ensure proper stacking context for fullscreen map */
+.fullscreen-map-container {
+  isolation: isolate;
+}
+
+/* Fix for leaflet controls in fullscreen mode */
+.fullscreen-map-container .leaflet-control-container {
+  z-index: 800 !important;
+}
+
+.fullscreen-map-container .leaflet-popup {
+  z-index: 900 !important;
+}
+
+.responsive-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Add this to the end of the file */
+.map-fullscreen-active .popover-content {
+  z-index: 10000 !important;
+}
+
+/* Ensure the map container has proper z-index in fullscreen mode */
+.fullscreen-map-container {
+  z-index: 9000;
+}
+
+/* Ensure popovers are always above the map */
+[data-radix-popper-content-wrapper] {
+  z-index: 10000 !important;
+}
+
+/* Add these styles to fix the map filters in fullscreen mode */
+/* Ensure popovers are always above the map */
+[data-radix-popper-content-wrapper] {
+  z-index: 10000 !important;
+}
+
+/* Ensure the map container has proper z-index in fullscreen mode */
+.fullscreen-map-container {
+  z-index: 9000 !important;
+}
+
+/* Fix for fullscreen map filters */
+.map-fullscreen-active .popover-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for command menu in fullscreen mode */
+.map-fullscreen-active [cmdk-root] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command list in fullscreen mode */
+.map-fullscreen-active [cmdk-list] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command item in fullscreen mode */
+.map-fullscreen-active [cmdk-item] {
+  z-index: 10000 !important;
+}
+
+/* Fix for popover content in fullscreen mode */
+.map-fullscreen-active .popover-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for dropdown menu content in fullscreen mode */
+.map-fullscreen-active .dropdown-menu-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for dialog content in fullscreen mode */
+.map-fullscreen-active .dialog-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for tooltip content in fullscreen mode */
+.map-fullscreen-active .tooltip-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for hover card content in fullscreen mode */
+.map-fullscreen-active .hover-card-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for context menu content in fullscreen mode */
+.map-fullscreen-active .context-menu-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for select content in fullscreen mode */
+.map-fullscreen-active .select-content {
+  z-index: 10000 !important;
+}
+
+/* Fix for command input in fullscreen mode */
+.map-fullscreen-active [cmdk-input] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command group in fullscreen mode */
+.map-fullscreen-active [cmdk-group] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command separator in fullscreen mode */
+.map-fullscreen-active [cmdk-separator] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command empty in fullscreen mode */
+.map-fullscreen-active [cmdk-empty] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command loading in fullscreen mode */
+.map-fullscreen-active [cmdk-loading] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command dialog in fullscreen mode */
+.map-fullscreen-active [cmdk-dialog] {
+  z-index: 10000 !important;
+}
+
+/* Fix for command overlay in fullscreen mode */
+.map-fullscreen-active [cmdk-overlay] {
+  z-index: 10000 !important;
+}
+
+/* Enhance the CSS for map fullscreen mode to ensure filters work properly */
+
+/* Ensure popovers are always above the map in fullscreen mode */
+[data-radix-popper-content-wrapper] {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for fullscreen map filters */
+.map-fullscreen-active [data-radix-popper-content-wrapper] {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Ensure the map container has proper z-index in fullscreen mode */
+.fullscreen-map-container {
+  z-index: 9000 !important;
+}
+
+/* Fix for command menu in fullscreen mode */
+.map-fullscreen-active [cmdk-root],
+.map-fullscreen-active [cmdk-list],
+.map-fullscreen-active [cmdk-item],
+.map-fullscreen-active [cmdk-input],
+.map-fullscreen-active [cmdk-group],
+.map-fullscreen-active [cmdk-separator],
+.map-fullscreen-active [cmdk-empty],
+.map-fullscreen-active [cmdk-loading],
+.map-fullscreen-active [cmdk-dialog],
+.map-fullscreen-active [cmdk-overlay] {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for popover content in fullscreen mode */
+.map-fullscreen-active .popover-content {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for dropdown menu content in fullscreen mode */
+.map-fullscreen-active .dropdown-menu-content {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for dialog content in fullscreen mode */
+.map-fullscreen-active .dialog-content {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for tooltip content in fullscreen mode */
+.map-fullscreen-active .tooltip-content {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for hover card content in fullscreen mode */
+.map-fullscreen-active .hover-card-content {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for context menu content in fullscreen mode */
+.map-fullscreen-active .context-menu-content {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for select content in fullscreen mode */
+.map-fullscreen-active .select-content {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Ensure the Command component works in fullscreen mode */
+.map-fullscreen-active .Command {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for Popover component in fullscreen mode */
+.map-fullscreen-active .Popover {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for Popover trigger in fullscreen mode */
+.map-fullscreen-active .PopoverTrigger {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fix for Popover content in fullscreen mode */
+.map-fullscreen-active .PopoverContent {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Add these specific styles to fix the map filter in fullscreen mode */
+/* This ensures popovers and filters appear above the map in fullscreen */
+
+/* Set a higher z-index for all popover content in fullscreen mode */
+.map-fullscreen-active [data-radix-popper-content-wrapper] {
+  z-index: 10001 !important;
+  position: fixed !important; /* Change from relative to fixed */
+}
+
+/* Ensure the map container stays below popovers */
+.fullscreen-map-container {
+  z-index: 9000 !important;
+}
+
+/* Fix for command components in fullscreen mode */
+.map-fullscreen-active [cmdk-root],
+.map-fullscreen-active [cmdk-list],
+.map-fullscreen-active [cmdk-item],
+.map-fullscreen-active [cmdk-input],
+.map-fullscreen-active [cmdk-group],
+.map-fullscreen-active [cmdk-empty] {
+  z-index: 10001 !important;
+}
+
+/* Ensure popover content is visible and interactive */
+.map-fullscreen-active .PopoverContent,
+.map-fullscreen-active .CommandList,
+.map-fullscreen-active .CommandInput,
+.map-fullscreen-active .CommandItem {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Fullscreen map styles */
+.fullscreen-map {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.fullscreen-card {
+  border-radius: 0 !important;
+  height: 100vh !important;
+}
+
+.map-fullscreen-mode .popover-content {
+  position: fixed !important;
+  z-index: 10000 !important;
+}
+
+/* Ensure Command components are visible in fullscreen */
+.map-fullscreen-mode [cmdk-root] {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+.map-fullscreen-mode [cmdk-list] {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+.map-fullscreen-mode [cmdk-item] {
+  z-index: 10001 !important;
+  position: relative !important;
+}
+
+/* Ensure popovers are above the map in fullscreen mode */
+.map-fullscreen-mode .popover-content {
+  z-index: 10000 !important;
+}
+
+/* Ensure filter controls are visible in fullscreen */
+.fullscreen-controls {
+  z-index: 10000 !important;
+}
+
